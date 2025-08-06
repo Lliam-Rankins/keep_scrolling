@@ -1,31 +1,28 @@
 let input = document.querySelector('input');
 
-input.addEventListener('change', e => setRecomended);
+input.addEventListener('change', e => {
+    document.querySelectorAll('[type="checkbox"]').forEach(item => {
+        setRecomended(item);
+    })
+});
 
-async function setRecomended(recomended_scroll) {
-    console.log("Setting Recomended");
-    await browser.storage.local.set({recomende_scroll});
-}
-
-async function testing() {
-    console.log("Test, Check");
+// Set the stored value of recomended_scroll
+async function setRecomended(scroll) {
+    // Store 
+    browser.storage.local.set({state:scroll.checked}).then(()=>{
+        console.log("Setting: " + scroll.checked);
+    });
 }
 
 async function init() {
+    // Retrive the stored state of Recomended Check
+    browser.storage.local.get(["state"], function(result) {
+        recomended_scroll.checked=result.state;
+        console.log("Getting: " + recomended_scroll.checked);
+    });
 
-    // alert("Hello");
-
-    // console.log(browser.local.storage.get('recomended_scroll'));
-
-    let {recomended_scroll} = browser.local.storage.get('recomended_scroll');
-
-    // // console.log(recomended_scroll); 
-    // if (!recomended_scroll) {
-    //     document.getElementById("recomended_scroll").checked = true;
-    // }
-
+    // Set the html item to match the stored value
     input.recomended_scroll = recomended_scroll;
-    setRecomended(recomended_scroll);
 }
 
 init().catch(e => console.error(e));
