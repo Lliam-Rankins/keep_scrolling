@@ -1,29 +1,27 @@
-let input = document.querySelector('input');
+const optionsForm = document.getElementById("optionsForm");
+const options = {};
 
-input.addEventListener('change', e => {
-    document.querySelectorAll('[type="checkbox"]').forEach(item => {
-        setRecomended(item);
-    })
+// Set Browser
+if (typeof browser === "undefined") {
+    var browser = chrome;
+}
+
+// On change of recomended_scroll
+optionsForm.recomended_scroll.addEventListener("change", (event) => {
+  options.recomended_scroll = event.target.checked;
+  browser.storage.sync.set({ options });
 });
 
-// Set the stored value of recomended_scroll
-async function setRecomended(scroll) {
-    // Store 
-    browser.storage.local.set({state:scroll.checked}).then(()=>{
-        console.log("Setting: " + scroll.checked);
-    });
-}
 
+
+// Startup Function
 async function init() {
-    // Retrive the stored state of Recomended Check
-    browser.storage.local.get(["state"], function(result) {
-        recomended_scroll.checked=result.state;
-        console.log("Getting: " + recomended_scroll.checked);
-    });
+    const data = await browser.storage.sync.get("options");
+    Object.assign(options, data.options);
+    optionsForm.recomended_scroll.checked = Boolean(options.recomended_scroll);
 
-    // Set the html item to match the stored value
-    input.recomended_scroll = recomended_scroll;
+    console.log(data);
 }
 
+// Run Extension Startup
 init().catch(e => console.error(e));
-
