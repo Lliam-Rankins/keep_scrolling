@@ -1,0 +1,23 @@
+.tabLink {
+    border-radius: 40px;
+    height: 30px;
+    width: 31%;
+    box-sizing: border-box;
+    background-color: #272727;
+    color: #f1f1f1;
+    font-family: "Roboto", "Arial", sans-serif;
+    border: none;
+    margin: 3px;
+    margin-bottom: 6px;
+    cursor:pointer;
+    font-size: 14px;
+    font-weight: 500; 
+}
+
+.tabLink:hover {
+    background-color: #3f3f3f;
+}
+
+.tabLink:active {
+    background-color: #535353;
+}
