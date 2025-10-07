@@ -5,7 +5,7 @@
 
     "content_scripts": [
         {
-            "matches": [ "<all_urls>" ],
+            "matches": [ "http://www.youtube.com/*", "https://www.youtube.com/*" ],
             "js": [ "/content_scripts.js" ],
             "css": ["extension_style.css"]
         }
@@ -16,11 +16,6 @@
         "default_icon": {
             "48": "/icon.svg"
         },
-        "default_title": "Keep Scrolling",
-        "default_popup": "/popup.html"
-    },
-
-    "permissions": [
-        "storage"
-    ]
+        "default_title": "Keep Scrolling"
+    }
 }

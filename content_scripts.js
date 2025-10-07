@@ -1,65 +1,24 @@
-// Set browser if not set
-if (typeof browser === "undefined") {
-    var browser = chrome;
-}
-
-
 ////////////////////////////
 //
-//  Scrollable Func
+//  Scrollable
 //
 ////////////////////////////
 
 let style = document.createElement('style');
 document.body.appendChild(style);
-
-const options = {};
-
-async function getValue() {
-    const data = await browser.storage.sync.get("options");
-    Object.assign(options, data.options);
-    return Boolean(options.recomended_scroll)
-}
-
-async function update() {
-    let scrollable = await getValue();
-    console.log(scrollable);
-    if (scrollable) {
-        console.log("Scrollable True");
-        style.innerText = '#tabContent {overflow-y: auto; height: 80vh; overflow-x: hidden';
-    }
-    else {
-        console.log("Scrollable False");
-        style.innerText = null;
-    }
-}
-
-// There was a change in value
-browser.storage.onChanged.addListener((changes, area) => {
-    // Get values state
-    // console.log(changes.options?.newValue);
-    if (area === 'sync' && changes.options?.newValue) {
-        update()
-    }
-});
-
-update();
-
-
-
-
+style.innerText = '#tabContent {overflow-y: auto; height: 80vh; overflow-x: hidden';
 
 ////////////////////////
 //
 //  Tab Functionality
 //
 ////////////////////////
-var recomended_videos_loaded = false;
+var recommended_videos_loaded = false;
 var comments_loaded = false;
 var description_loaded = false;
 var expand_loaded = false;
 
-var recomended_videos;
+var recommended_videos;
 var comments;
 var description;
 var expand;
@@ -71,14 +30,14 @@ var tabActive;
 
 // Add Secondary to tabs
 async function tabify() {
-    console.log(recomended_videos);
+    console.log(recommended_videos);
     console.log(comments);
     console.log(side_bar);
 
     // Delete original instances of elements
     comments.remove();
     description.remove();
-    recomended_videos.remove();
+    recommended_videos.remove();
 
     // Creating Tabs and Tab links, and tab content
     const tabs = document.createElement('div');
@@ -95,14 +54,14 @@ async function tabify() {
         tabActive = description;
     });
 
-    const recomendedButton = document.createElement("button");
-    recomendedButton.className = "tabLink";
-    recomendedButton.textContent = "Recomended";
-    recomendedButton.addEventListener('click', function(){
-        if (tabActive == recomended_videos) return;
-        recomended_videos.style = "display:block;";
+    const recommendedButton = document.createElement("button");
+    recommendedButton.className = "tabLink";
+    recommendedButton.textContent = "Recommended";
+    recommendedButton.addEventListener('click', function(){
+        if (tabActive == recommended_videos) return;
+        recommended_videos.style = "display:block;";
         tabActive.style = "display:none;";
-        tabActive = recomended_videos;
+        tabActive = recommended_videos;
     });
 
     const commentsButton = document.createElement("button");
@@ -115,7 +74,7 @@ async function tabify() {
         tabActive = comments;
     });
 
-    tabs.append(recomendedButton);
+    tabs.append(recommendedButton);
     tabs.append(commentsButton);
     tabs.append(descriptionButton);
 
@@ -129,18 +88,18 @@ async function tabify() {
     //  Page Setup
     /////////////////////////
 
-    // Default to recomended_videos
-    tabActive = recomended_videos
+    // Default to recommended_videos
+    tabActive = recommended_videos
 
     // Adding Tab Buttons to Page
     side_bar.appendChild(tabs);
     side_bar.appendChild(tabContent);
     tabContent.append(comments);
-    tabContent.append(recomended_videos);
+    tabContent.append(recommended_videos);
     tabContent.append(description);
 
     comments.style = "display:none;";
-    recomended_videos.style = "display:block;";
+    recommended_videos.style = "display:block;";
     description.style = "display:none;";
 
 
@@ -149,21 +108,21 @@ async function tabify() {
     expand.click();
 }
 
-// Func for Observer to Run when Mutation Observerd, gets comments, description, and recomended
+// Func for Observer to Run when Mutation Observerd, gets comments, description, and recommended
 var callback = function (mutationsList, observer) {
     for (let mutation of mutationsList) {
         // Mutations list non zero
         if (mutation.addedNodes.length) {
 
             // Check if the mutation is the secondary-inner
-            if (!recomended_videos_loaded) {
-                recomended_videos = document.getElementById("secondary-inner");
-                if (recomended_videos) {
-                    // Found Recomended Videos
-                    recomended_videos_loaded = true;
+            if (!recommended_videos_loaded) {
+                recommended_videos = document.getElementById("secondary-inner");
+                if (recommended_videos) {
+                    // Found recommended Videos
+                    recommended_videos_loaded = true;
 
                     // Set side bar to the parent
-                    side_bar = recomended_videos.parentElement;
+                    side_bar = recommended_videos.parentElement;
                 }
 
                 return;
@@ -206,7 +165,7 @@ var callback = function (mutationsList, observer) {
             
 
             // Found both, tabify and disconect observer
-            if (comments_loaded && recomended_videos_loaded && description_loaded && expand_loaded) {
+            if (comments_loaded && recommended_videos_loaded && description_loaded && expand_loaded) {
                 tabify();
 
                 console.log("Disconect");
